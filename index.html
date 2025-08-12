@@ -12,6 +12,7 @@
     h1{margin:0 0 10px;color:var(--text);font-size:20px}
     p.hint{margin:0 0 14px;color:var(--muted)}
     textarea{width:100%;min-height:240px;background:#0d1117;color:var(--text);border:1px solid #273140;border-radius:12px;padding:14px;resize:vertical}
+    .out{width:100%;min-height:240px;background:#0d1117;color:var(--text);border:1px solid #273140;border-radius:12px;padding:14px;white-space:pre-wrap}
     button{margin-top:12px;display:inline-block;border:0;border-radius:12px;padding:12px 16px;font-weight:600;background:var(--accent);color:#08101c;cursor:pointer}
     button:active{transform:translateY(1px)}
   </style>
@@ -19,8 +20,8 @@
 <body>
   <main class="app">
     <h1>Генератор опису урса</h1>
-    <p class="hint">Натисніть «Створити урс», щоб зібрати випадковий урс.</p>
-    <textarea id="out" placeholder="Опис урса з’явиться тут…" readonly></textarea>
+    <p class="hint">Натисніть «Створити урс», щоб зібрати випадковий опис із наданих варіантів.</p>
+    <div id="out" class="out" aria-live="polite" role="region">Опис урса з’явиться тут…</div>
     <button id="gen">Створити урс</button>
   </main>
 
@@ -119,20 +120,20 @@
       const special = rand(DATA["Особливість"]);
 
       return [
-        `Лезо: ${bladeForm}`,
-        `Матеріал леза: ${bladeMat}`,
-        `Гарда: ${guard}`,
-        `Яблуко: ${pommel}`,
-        `Руків’я: ${handleMat}`,
-        `Оздоблення: ${decorMat}`,
-        `Темляк: ${lanyard}`,
-        `Піхви: ${sheath}`,
-        `Особливість: ${special}`
-      ].join("\n");
+        `<strong>Лезо:</strong> ${bladeForm}`,
+        `<strong>Матеріал леза:</strong> ${bladeMat}`,
+        `<strong>Гарда:</strong> ${guard}`,
+        `<strong>Яблуко:</strong> ${pommel}`,
+        `<strong>Руків’я:</strong> ${handleMat}`,
+        `<strong>Оздоблення:</strong> ${decorMat}`,
+        `<strong>Темляк:</strong> ${lanyard}`,
+        `<strong>Піхви:</strong> ${sheath}`,
+        `<strong>Особливість:</strong> ${special}`
+      ].join("<br>");
     }
 
     document.getElementById('gen').addEventListener('click', () => {
-      document.getElementById('out').value = makeDescription();
+      document.getElementById('out').innerHTML = makeDescription();
     });
   </script>
 </body>
